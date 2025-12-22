@@ -15,12 +15,7 @@ if not GEMINI_API_KEY:
 # Инициализируем клиента Gemini
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-def summarize_with_gemini(text):
-    """
-    Объединяем инструкцию и текст в один contents
-    и вызываем client.models.generate_content(...) с
-    моделью, существующей в v1beta (например, "gemini-2.5-flash").
-    """
+def summarize_with_gemini(text: str) -> str:
     system_prompt = (
         "Сделай интересную структурированную сводку по субтитрам из видео, вот текст субтитров: "
     )
@@ -32,7 +27,7 @@ def summarize_with_gemini(text):
         contents=full_prompt
     )
     # print(full_prompt)
-    return response.text.strip()
+    return (response.text or '').strip()
 
 
 async def print_available_models():
@@ -42,7 +37,6 @@ async def print_available_models():
         print(f"- {m.name}")
 
 def extract_video_id(url: str) -> str:
-    """Достаёт ID из стандартной YouTube-ссылки."""
 
     parsed = urlparse(url)
 
@@ -57,10 +51,7 @@ def extract_video_id(url: str) -> str:
 
 
 def get_subtitles_via_transcript_api(video_url: str, lang_code: str = "ru") -> str | None:
-    """
-    Возвращает текст субтитров
-    Если субтитров нет или произошла ошибка — возвращает None.
-    """
+
     try:
         video_id = extract_video_id(video_url)
         ytt_api = YouTubeTranscriptApi()
@@ -79,19 +70,3 @@ def get_subtitles_via_transcript_api(video_url: str, lang_code: str = "ru") -> s
         print(f"⚠️ Ошибка при получении субтитров через youtube-transcript-api: {e}")
         traceback.print_exc()
         return None
-
-async def main():
-    summary = ''
-    video_link = "https://www.youtube.com/watch?v=aHZW7TuY_yo"
-    subtitles = get_subtitles_via_transcript_api(video_link, "ru")
-
-    print("\n[=] Отправка текста в Gemini...")
-    try:
-        summary = summarize_with_gemini(subtitles)
-    except Exception as e:
-        print(e)
-    print(summary)
-    # await print_available_models()
-
-if __name__ == "__main__":
-    asyncio.run(main())
