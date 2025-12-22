@@ -38,7 +38,7 @@ def summarize_with_gemini(text: str) -> str:
         model="gemini-flash-latest",
         contents=full_prompt
     )
-    # print(full_prompt)
+    print(response.text)
     return (response.text or '').strip()
 
 
