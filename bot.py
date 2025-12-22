@@ -2,7 +2,6 @@ import os
 import re
 import asyncio
 from dotenv import load_dotenv
-from google.auth import message
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 from dotenv import load_dotenv
