@@ -17,7 +17,7 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 
 def summarize_with_gemini(text: str) -> str:
     system_prompt = (
-        "Сделай интересную структурированную сводку по субтитрам из видео, вот текст субтитров: "
+        "Сделай интересную структурированную сводку (не более 4000 символов) по субтитрам из видео, вот текст субтитров: "
     )
 
     full_prompt = f"{system_prompt}\n\n{text}"
