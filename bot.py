@@ -1,6 +1,7 @@
 import os
 import re
 import asyncio
+from telegram.constants import ParseMode
 from dotenv import load_dotenv
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
@@ -61,7 +62,11 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     for part in split_telegram(summary):
-        await update.message.reply_text(part)
+        await update.message.reply_text(
+            part,
+            parse_mode=ParseMode.HTML,
+            disable_web_page_preview=True,
+        )
 
 
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
